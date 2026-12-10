@@ -31,8 +31,8 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 - Fonts are self-hosted from `@fontsource` through Astro's local font provider. Each page preloads
   one file per family, and each family has a metric-matched fallback, so the swap does not move
   text.
-- Requests to `/node/<slug>` and `/in/blog` redirect to `/blog/<slug>/` and `/blog/`
-  (`public/_redirects`).
+- Requests to `/node/<slug>`, `/in/blog` and `/in/blog.xml` redirect to `/blog/<slug>/`, `/blog/`
+  and `/rss.xml` (`public/_redirects`).
 
 ## Considered but rejected
 
@@ -53,3 +53,5 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 - Open Graph images depend on a service outside this repository.
 - The site build starts a localhost server for font files, so the Nix checks allow local
   networking on macOS.
+- Redirect rules configured in the Cloudflare zone run before the Worker, so none may match
+  `/blog` or `/rss.xml`; they would send those requests to addresses this site does not serve.

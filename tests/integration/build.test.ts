@@ -42,6 +42,7 @@ test("old node and collection URLs redirect to the blog", () => {
   const redirects = built("_redirects");
   expect(redirects).toContain("/node/:slug /blog/:slug/ 301");
   expect(redirects).toContain("/in/blog /blog/ 301");
+  expect(redirects).toContain("/in/blog.xml /rss.xml 301");
 });
 
 test("the robots file points at the sitemap", () => {

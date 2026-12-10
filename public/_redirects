@@ -1,2 +1,3 @@
 /node/:slug /blog/:slug/ 301
 /in/blog /blog/ 301
+/in/blog.xml /rss.xml 301
