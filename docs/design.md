@@ -6,6 +6,9 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 
 - Astro builds static output; Cloudflare Workers serves `dist/` as static assets
   (`wrangler.jsonc`, `scripts/deploy.sh`).
+- CI runs each Nix check as its own job (`.github/workflows/check.yml`). `.node-version` and
+  `engines` in `package.json` name the Node version the build needs, and the npm scripts are the
+  commands Cloudflare's git build runs.
 - Posts are Markdown files in `src/content/blog/`, validated by the schema in
   `src/content.config.ts`. Section headings start at level two, so the page title is the only
   level-one heading.
