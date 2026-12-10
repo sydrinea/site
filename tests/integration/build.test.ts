@@ -48,15 +48,16 @@ test("the robots file points at the sitemap", () => {
   expect(built("robots.txt")).toContain(`Sitemap: https://${domain}/sitemap-index.xml`);
 });
 
-test.each(["index.html", "blog/othello/index.html"])(
-  "%s preloads one file for each of the three font families",
-  (path) => {
-    const preloads = built(path).match(
-      /<link rel="preload" href="[^"]+" as="font" type="font\/woff2"/g,
-    );
-    expect(preloads).toHaveLength(3);
-  },
-);
+const preloadCount = (path: string) =>
+  built(path).match(/<link rel="preload" href="[^"]+" as="font" type="font\/woff2"/g)?.length;
+
+test("the home page preloads the regular file of each of the three font families", () => {
+  expect(preloadCount("index.html")).toBe(3);
+});
+
+test("a post preloads the bold and italic body faces too, so emphasis does not shift text", () => {
+  expect(preloadCount("blog/writing-a-compiler/index.html")).toBe(5);
+});
 
 test.each(["index.html", "blog/othello/index.html"])(
   "%s gives every font a metric-matched fallback so text does not jump on load",
@@ -77,3 +78,14 @@ test("article links are not underlined until hovered", () => {
   expect(builtCss()).toMatch(/\.prose[^{}]*\sa\{[^}]*text-decoration:\s*none/);
   expect(builtCss()).toMatch(/\.prose[^{}]*\sa:hover[^{}]*\{[^}]*text-decoration:\s*underline/);
 });
+
+test.each(["index.html", "blog/writing-a-compiler/index.html"])(
+  "%s never swaps a downloaded font in after first paint, so text cannot shift",
+  (path) => {
+    const downloaded = (built(path).match(/@font-face\{[^}]*\}/g) ?? []).filter((face) =>
+      face.includes("url("),
+    );
+    expect(downloaded.length).toBeGreaterThanOrEqual(5);
+    for (const face of downloaded) expect(face).toMatch(/font-display:\s*optional/);
+  },
+);

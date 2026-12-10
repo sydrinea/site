@@ -12,6 +12,13 @@ type Props = BaseProps;
 const { title, description, type = "website" } = Astro.props;
 const pageTitle = title === name ? title : `${title} • ${name}`;
 const url = new URL(Astro.url.pathname, baseUrl).href;
+
+// Articles open with emphasis, so their bold and italic faces load with the regular one.
+const regular = { weight: 400, style: "normal" } as const;
+const bodyFaces =
+  type === "article"
+    ? [regular, { weight: 400, style: "italic" }, { weight: 600, style: "normal" }]
+    : [regular];
 ---
 
 <html lang="en">
@@ -36,7 +43,7 @@ const url = new URL(Astro.url.pathname, baseUrl).href;
     <meta property="og:url" content={url} />
     <meta property="og:image" content={ogImageUrl(domain, title, description)} />
     <Font cssVariable="--font-ibm-plex-sans" preload={[{ weight: 400, style: "normal" }]} />
-    <Font cssVariable="--font-lora" preload={[{ weight: 400, style: "normal" }]} />
+    <Font cssVariable="--font-lora" preload={bodyFaces} />
     <Font cssVariable="--font-fira-code" preload={[{ weight: 400, style: "normal" }]} />
     <meta name="twitter:card" content="summary_large_image" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id={analytics.websiteId}></script>
