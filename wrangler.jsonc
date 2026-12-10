@@ -5,10 +5,7 @@
   "observability": {
     "enabled": true
   },
-  "compatibility_flags": [
-    "global_fetch_strictly_public",
-    "nodejs_compat"
-  ],
+  "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
   "assets": {
     "directory": "dist"
   }
