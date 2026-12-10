@@ -1,0 +1,22 @@
+---
+import PostRow from "./PostRow.astro";
+import type { PostListProps } from "./props.ts";
+
+type Props = PostListProps;
+
+const { posts } = Astro.props;
+---
+
+<ul>
+  {posts.map((post) => <li><PostRow post={post} /></li>)}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

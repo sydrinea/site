@@ -40,3 +40,13 @@ test("Button has no aria-current unless it is the current page", async () => {
   const html = await render({ href: "/blog" });
   expect(html).not.toContain("aria-current");
 });
+
+test("Button fills its container when block", async () => {
+  const html = await render({ href: "/blog", block: true });
+  expect(html).toMatch(/class="[^"]*\bblock\b/);
+});
+
+test("Button is compact unless block", async () => {
+  const html = await render({ href: "/blog" });
+  expect(html).not.toMatch(/class="[^"]*\bblock\b/);
+});

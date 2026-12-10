@@ -7,6 +7,8 @@ export interface ButtonProps {
   external?: boolean;
   /** Marks the page the link points at. */
   current?: boolean;
+  /** Fills the width of its container and left-aligns its content. */
+  block?: boolean;
 }
 
 /** One link in the navigation bar. */

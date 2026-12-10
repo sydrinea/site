@@ -1,0 +1,44 @@
+---
+import { formatDate } from "../lib/format.ts";
+import Button from "./Button.astro";
+import type { PostRowProps } from "./props.ts";
+
+type Props = PostRowProps;
+
+const { post } = Astro.props;
+---
+
+<Button href={`/blog/${post.slug}`} block>
+  <span class="row">
+    <time datetime={post.pubDate}>{formatDate(post.pubDate)}</time>
+    <span class="title">{post.title}</span>
+    {post.featured && <span class="mark" aria-label="Featured">★</span>}
+  </span>
+</Button>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    width: 100%;
+  }
+
+  time {
+    min-width: 6.5rem;
+    font-size: 0.8125rem;
+    color: var(--catppuccin-color-overlay1);
+  }
+
+  .title {
+    flex: 1;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    color: var(--catppuccin-color-text);
+  }
+
+  .mark {
+    color: var(--catppuccin-color-lavender);
+  }
+</style>
