@@ -1,0 +1,53 @@
+# Design
+
+A static site: Markdown posts, a small set of tested components, and pages that compose them.
+
+## Implemented
+
+- Astro builds static output; Cloudflare Workers serves `dist/` as static assets
+  (`wrangler.jsonc`, `scripts/deploy.sh`).
+- Posts are Markdown files in `src/content/blog/`, validated by the schema in
+  `src/content.config.ts`. Section headings start at level two, so the page title is the only
+  level-one heading.
+- Components are built and tested before the pages that use them (see
+  [conventions](conventions.md)). `Button` owns the bordered, rounded control; navigation, social
+  links, list rows and the previous and next links are all `Button`s.
+- On hover and keyboard focus a `Button` draws a lavender outline clockwise from 12 o'clock. A
+  registered `@property` angle drives a conic gradient that is masked to the border; reduced
+  motion removes the transition.
+- Catppuccin colors come from `@catppuccin/tailwindcss`: Latte by default, Mocha under the `dark`
+  variant. Typography and Shiki code themes follow the same flavour.
+- The home graphic is a set of contour lines. `contourPaths` turns seeded simplex noise into one
+  SVG path per level at build time, so the same seed gives the same picture. The seed and level
+  count are in `data/site.json`.
+- A post lists its section headings in `Toc`: a fixed column beside the article from 80rem up, and
+  a bottom-left disclosure sheet below that. A script marks the heading in the top quarter of the
+  viewport.
+- Open Graph images come from the generator deployed at `og.<domain>`; `ogImageUrl` builds the
+  address.
+- Fonts are self-hosted from `@fontsource` through Astro's local font provider. Each page preloads
+  one file per family, and each family has a metric-matched fallback, so the swap does not move
+  text.
+- Requests to `/node/<slug>` and `/in/blog` redirect to `/blog/<slug>/` and `/blog/`
+  (`public/_redirects`).
+
+## Considered but rejected
+
+- A custom TypeScript site generator: it would own routing, the feed, the sitemap and the dev
+  server that Astro provides.
+- Eleventy: the heading extraction, code highlighting and Tailwind wiring would be rebuilt by hand.
+- React for the mobile contents: a native `<details>` element does the job without a framework.
+- MDX: the posts use only Markdown, and images are plain Markdown images.
+- A client-side router: full page loads are fast for a static site of this size.
+- A theme toggle: the page follows the system color scheme.
+- Other home graphics: an Othello board, a kyanite crystal and a compiler pipeline strip.
+
+## Limitations
+
+- Fonts include only the Latin subset, so other scripts render in the fallback font.
+- The contour paths are clipped to the drawing area, which leaves a faint line along its edges.
+- The contour parallax follows a mouse or pen; touch input does not move it.
+- The floating contents column is positioned for a 42rem article column.
+- Open Graph images depend on a service outside this repository.
+- The site build starts a localhost server for font files, so the Nix checks allow local
+  networking on macOS.
