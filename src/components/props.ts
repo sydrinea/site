@@ -1,6 +1,6 @@
 import type { Heading } from "../lib/toc.ts";
 
-/** A bordered, rounded link whose border turns lavender on hover and focus. */
+/** A bordered, rounded link that fills and brightens on hover and focus. */
 export interface ButtonProps {
   href: string;
   /** Opens in a new tab and shows the external-link arrow. */
