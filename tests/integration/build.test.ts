@@ -90,3 +90,9 @@ test.each(["index.html", "blog/writing-a-compiler/index.html"])(
     for (const face of downloaded) expect(face).toMatch(/font-display:\s*optional/);
   },
 );
+
+test("on a phone the navigation buttons are centred together, not spread across the row", () => {
+  const phone = builtCss().match(/@media \(width<=30rem\)\{[^@]*?nav[^{]*\{([^}]*)\}/)?.[1] ?? "";
+  expect(phone).toContain("justify-content:center");
+  expect(phone).not.toContain("space-between");
+});
