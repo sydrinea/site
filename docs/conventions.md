@@ -18,8 +18,9 @@
   listed in `docs/api.md` and exercised by a test that renders it (`tests/unit/` for one component,
   `tests/integration/` for a page of them). A component with no props (`Pill`, `Prose`) takes only
   a slot and has no interface.
-- Until its body is written, a function is an exported `declare function`: signature and docstring
-  only.
+- A new function is an exported `declare function` (signature and docstring only) until its test
+  is written. The test then gets a stub that returns a wrong value, so it fails on its assertion
+  before the body exists.
 - Styling for an element lives in the one component that owns it.
 
 ## Naming

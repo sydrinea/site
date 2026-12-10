@@ -5,4 +5,9 @@ export interface Size {
 }
 
 /** SVG path data, one string per contour level from lowest to highest; the same arguments always give the same paths. */
-export declare function contourPaths(seed: string, size: Size, levels: number): string[];
+export function contourPaths(seed: string, size: Size, levels: number): string[] {
+  void seed;
+  void size;
+  void levels;
+  return [];
+}

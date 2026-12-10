@@ -6,4 +6,7 @@ export interface Heading {
 }
 
 /** The headings the table of contents lists: depth 3 or less, without the footnote label. */
-export declare function tocHeadings(headings: readonly Heading[]): Heading[];
+export function tocHeadings(headings: readonly Heading[]): Heading[] {
+  void headings;
+  return [];
+}
