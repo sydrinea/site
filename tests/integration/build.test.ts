@@ -40,10 +40,31 @@ test("the feed has one item per post", () => {
 
 test("old node and collection URLs redirect to the blog", () => {
   const redirects = built("_redirects");
-  expect(redirects).toContain("/node/:slug /blog/:slug 301");
-  expect(redirects).toContain("/in/blog /blog 301");
+  expect(redirects).toContain("/node/:slug /blog/:slug/ 301");
+  expect(redirects).toContain("/in/blog /blog/ 301");
 });
 
 test("the robots file points at the sitemap", () => {
   expect(built("robots.txt")).toContain(`Sitemap: https://${domain}/sitemap-index.xml`);
+});
+
+test.each(["index.html", "blog/othello/index.html"])(
+  "%s preloads one file for each of the three font families",
+  (path) => {
+    const preloads = built(path).match(
+      /<link rel="preload" href="[^"]+" as="font" type="font\/woff2"/g,
+    );
+    expect(preloads).toHaveLength(3);
+  },
+);
+
+test.each(["index.html", "blog/othello/index.html"])(
+  "%s gives every font a metric-matched fallback so text does not jump on load",
+  (path) => {
+    expect(built(path)).toContain("size-adjust");
+  },
+);
+
+test("fonts are served from the site, not a third party", () => {
+  expect(built("index.html")).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
 });

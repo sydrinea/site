@@ -76,6 +76,8 @@
                   CATALOGUE = lang.catalogue;
                   # lychee loads CA certificates at startup on Linux, even offline.
                   SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+                  # The site build and test run start a server on localhost; macOS sandboxes forbid that.
+                  __darwinAllowLocalNetworking = true;
                 }
                 // lang.env
               )

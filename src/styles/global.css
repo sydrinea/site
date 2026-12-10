@@ -1,23 +1,20 @@
 @import "tailwindcss";
 /* Latte is the default; the package switches to Mocha under the `dark` variant. */
 @import "@catppuccin/tailwindcss/mocha.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/lora/400.css";
-@import "@fontsource/lora/400-italic.css";
-@import "@fontsource/lora/600.css";
-@import "@fontsource/fira-code/400.css";
 
 @plugin "@tailwindcss/typography";
 
+/* The --font-* family variables come from Astro's font handling (see astro.config.mjs). */
 @theme inline {
-  --font-sans: "IBM Plex Sans", sans-serif;
-  --font-serif: "Lora", serif;
-  --font-mono: "Fira Code", monospace;
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-serif: var(--font-lora);
+  --font-mono: var(--font-fira-code);
 }
 
 :root {
-  --font-mono: "Fira Code", monospace;
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-serif: var(--font-lora);
+  --font-mono: var(--font-fira-code);
 }
 
 body {
