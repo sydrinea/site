@@ -3,14 +3,25 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/d3-contour": "^3.0.6",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@catppuccin/tailwindcss": "^1.0.0",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
     "alea": "^1.0.1",
+    "astro": "^7.5.0",
     "d3-contour": "^4.0.3",
-    "simplex-noise": "^4.0.3"
+    "simplex-noise": "^4.0.3",
+    "tailwindcss": "^4.3.5"
   }
 }

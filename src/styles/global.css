@@ -1,0 +1,25 @@
+@import "tailwindcss";
+/* Latte is the default; the package switches to Mocha under the `dark` variant. */
+@import "@catppuccin/tailwindcss/mocha.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/400-italic.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/fira-code/400.css";
+
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-serif: "Lora", serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+:root {
+  --font-mono: "Fira Code", monospace;
+}
+
+body {
+  @apply bg-ctp-base font-sans text-ctp-text;
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Strict type check; tsconfig.json sets `strict`.
+# Strict type check of .ts and .astro files; tsconfig.json sets `strict`.
 set -euo pipefail
 
-tsc --noEmit
+astro check
