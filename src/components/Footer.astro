@@ -1,0 +1,38 @@
+---
+import Button from "./Button.astro";
+import type { FooterProps } from "./props.ts";
+
+type Props = FooterProps;
+
+const { name, webring } = Astro.props;
+---
+
+<footer>
+  <nav aria-label="Webring">
+    <Button href={`${webring.root}/${webring.slug}/previous`}>← prev</Button>
+    <Button href={webring.root}>webring</Button>
+    <Button href={`${webring.root}/${webring.slug}/next`}>next →</Button>
+  </nav>
+  <p>© {new Date().getFullYear()} {name}</p>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+    color: var(--catppuccin-color-overlay1);
+  }
+</style>
