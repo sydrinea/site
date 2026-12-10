@@ -1,0 +1,63 @@
+---
+import { domain } from "../../data/site.json";
+import Button from "./Button.astro";
+import type { NavBarProps } from "./props.ts";
+
+type Props = NavBarProps;
+
+const { items, path } = Astro.props;
+
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+---
+
+<header>
+  <span class="wordmark">{domain}</span>
+  <nav aria-label="Main">
+    {
+      items.map((item) => (
+        <Button href={item.href} external={item.external} current={isCurrent(item.href)}>
+          {item.label}
+        </Button>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: color-mix(in srgb, var(--catppuccin-color-base) 85%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .wordmark {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--catppuccin-color-subtext0);
+  }
+
+  nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* The three buttons share the row on a phone, so the wordmark gives up its space. */
+  @media (max-width: 30rem) {
+    .wordmark {
+      display: none;
+    }
+
+    nav {
+      flex: 1;
+      justify-content: space-between;
+    }
+  }
+</style>

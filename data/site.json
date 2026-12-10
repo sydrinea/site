@@ -3,11 +3,43 @@
   "domain": "sydneyn.dev",
   "baseUrl": "https://sydneyn.dev",
   "socials": [
-    { "label": "GitHub", "href": "https://github.com/sydrinea" },
-    { "label": "LinkedIn", "href": "https://linkedin.com/in/scnewmark" },
-    { "label": "Gallery", "href": "https://gallery.sydneyn.dev" }
+    {
+      "label": "GitHub",
+      "href": "https://github.com/sydrinea"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://linkedin.com/in/scnewmark"
+    },
+    {
+      "label": "Gallery",
+      "href": "https://gallery.sydneyn.dev"
+    }
   ],
-  "analytics": { "websiteId": "5ba07c82-f9f0-4d43-8288-d2f81b8242b7" },
-  "webring": { "root": "https://ctp-webr.ing", "slug": "sydney" },
-  "contours": { "seed": "sydney", "levels": 9 }
+  "analytics": {
+    "websiteId": "5ba07c82-f9f0-4d43-8288-d2f81b8242b7"
+  },
+  "webring": {
+    "root": "https://ctp-webr.ing",
+    "slug": "sydney"
+  },
+  "contours": {
+    "seed": "sydney",
+    "levels": 9
+  },
+  "nav": [
+    {
+      "label": "~/",
+      "href": "/"
+    },
+    {
+      "label": "~/blog",
+      "href": "/blog"
+    },
+    {
+      "label": "~/gallery",
+      "href": "https://gallery.sydneyn.dev",
+      "external": true
+    }
+  ]
 }
