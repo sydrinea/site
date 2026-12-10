@@ -39,3 +39,23 @@ test("Given any page, when it loads, then the navigation marks where you are", (
     /href="\/blog"[^>]*aria-current="page"|aria-current="page"[^>]*href="\/blog"/,
   );
 });
+
+test("Given the home page, when it loads, then the bio introduces Delta and links to it", () => {
+  const html = built("index.html");
+  expect(html).toContain("junior majoring in computer science");
+  expect(html).toContain('href="https://wpi.edu"');
+  expect(html).toContain('href="https://comptheory.tools"');
+  expect(html).toContain('href="https://github.com/sydrinea/kyanite"');
+});
+
+test("Given the home page, when it loads, then the bio links to the compiler post on this site", () => {
+  const html = built("index.html");
+  expect(html).toContain('href="/blog/writing-a-compiler"');
+  expect(html).not.toContain("/node/");
+});
+
+test("Given the home page, when it loads, then words and links in the bio stay separated by spaces", () => {
+  const text = built("index.html").replace(/<[^>]+>/g, "");
+  expect(text).toContain("(especially programming languages and compilers)");
+  expect(text).toContain("currently building Delta,");
+});
