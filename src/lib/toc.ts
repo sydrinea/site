@@ -1,0 +1,9 @@
+/** A markdown heading as Astro reports it. */
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+/** The headings the table of contents lists: depth 3 or less, without the footnote label. */
+export declare function tocHeadings(headings: readonly Heading[]): Heading[];

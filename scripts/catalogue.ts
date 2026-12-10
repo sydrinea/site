@@ -40,8 +40,11 @@ function entries(file: TypeScript.SourceFile): string[] {
     if (!exported) continue;
     if (ts.isFunctionDeclaration(node) && node.name) {
       lines.push(`- \`${node.name.text}${signature(node, file)}\`: ${summary(node)}`);
-    } else if (ts.isClassDeclaration(node) && node.name) {
+    } else if ((ts.isClassDeclaration(node) || ts.isInterfaceDeclaration(node)) && node.name) {
       lines.push(`- \`${node.name.text}\`: ${summary(node)}`);
+      for (const member of node.members) {
+        lines.push(`  - \`${member.getText(file).replace(/\s+/g, " ")}\``);
+      }
     }
   }
   return lines;

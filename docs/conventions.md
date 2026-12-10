@@ -14,8 +14,12 @@
 - A UI element used more than once is a component in `src/components/`, built and tested before
   any page that uses it. Pages and layouts only compose components; they contain no repeated raw
   HTML for a button, a list row, a pill or a link.
-- A component's props are its API: each is listed in `docs/api.md` and exercised by a test that
-  renders it (`tests/unit/` for one component, `tests/integration/` for a page of them).
+- A component's props are its API: each is an exported interface in `src/components/props.ts`,
+  listed in `docs/api.md` and exercised by a test that renders it (`tests/unit/` for one component,
+  `tests/integration/` for a page of them). A component with no props (`Pill`, `Prose`) takes only
+  a slot and has no interface.
+- Until its body is written, a function is an exported `declare function`: signature and docstring
+  only.
 - Styling for an element lives in the one component that owns it.
 
 ## Naming
