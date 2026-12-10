@@ -17,8 +17,8 @@
   HTML for a button, a list row, a pill or a link.
 - A component's props are its API: each is an exported interface in `src/components/props.ts`,
   listed in `docs/api.md` and exercised by a test that renders it (`tests/unit/` for one component,
-  `tests/integration/` for a page of them). A component with no props (`Pill`, `Prose`) takes only
-  a slot and has no interface.
+  `tests/integration/` for a page of them). A component with no props (`Pill`, `Prose`, `PageTitle`)
+  takes only a slot and has no interface.
 - A new function is an exported `declare function` (signature and docstring only) until its test
   is written. The test then gets a stub that returns a wrong value, so it fails on its assertion
   before the body exists.

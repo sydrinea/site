@@ -2,6 +2,7 @@
 import { contours, description, name, socials } from "../../data/site.json";
 import Button from "../components/Button.astro";
 import Contours from "../components/Contours.astro";
+import PageTitle from "../components/PageTitle.astro";
 import PostList from "../components/PostList.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import Base from "../layouts/Base.astro";
@@ -12,7 +13,7 @@ const latest = (await blogPosts()).slice(0, 3);
 
 <Base title={name} description={description}>
   <Contours seed={contours.seed} levels={contours.levels} width={960} height={280} />
-  <h1>{name}</h1>
+  <PageTitle>{name}</PageTitle>
   <p class="bio">
     I'm a junior majoring in computer science at <a href="https://wpi.edu">WPI</a>. My primary
     academic interests are in systems design (especially <a href="https://github.com/sydrinea/kyanite">programming languages</a> and <a href="/blog/writing-a-compiler">compilers</a>) and
@@ -34,14 +35,6 @@ const latest = (await blogPosts()).slice(0, 3);
 </Base>
 
 <style>
-  h1 {
-    margin: 1.5rem 0 1rem;
-    font-family: var(--font-serif);
-    font-size: 2.25rem;
-    font-weight: 400;
-    color: var(--catppuccin-color-text);
-  }
-
   .bio {
     margin-bottom: 1rem;
     font-family: var(--font-serif);

@@ -1,4 +1,5 @@
 ---
+import PageTitle from "../../components/PageTitle.astro";
 import PostList from "../../components/PostList.astro";
 import Base from "../../layouts/Base.astro";
 import { blogPosts } from "../../lib/blog.ts";
@@ -7,16 +8,9 @@ const posts = await blogPosts();
 ---
 
 <Base title="Blog" description="Organized, fleshed-out writings on a myriad of topics.">
-  <h1>Blog</h1>
+  <PageTitle>Blog</PageTitle>
   <PostList posts={posts} />
 </Base>
 
 <style>
-  h1 {
-    margin-bottom: 1.5rem;
-    font-family: var(--font-serif);
-    font-size: 2.25rem;
-    font-weight: 400;
-    color: var(--catppuccin-color-text);
-  }
 </style>
