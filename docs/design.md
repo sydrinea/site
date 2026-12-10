@@ -12,9 +12,7 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 - Components are built and tested before the pages that use them (see
   [conventions](conventions.md)). `Button` owns the bordered, rounded control; navigation, social
   links, list rows and the previous and next links are all `Button`s.
-- On hover and keyboard focus a `Button` draws a lavender outline clockwise from 12 o'clock. A
-  registered `@property` angle drives a conic gradient that is masked to the border; reduced
-  motion removes the transition.
+- On hover and keyboard focus a `Button` gets a lavender border, a `mantle` fill and brighter text.
 - Text links underline on hover; `Button` and post rows draw their own hover state instead.
 - Catppuccin colors come from `@catppuccin/tailwindcss`: Latte by default, Mocha under the `dark`
   variant. Typography and Shiki code themes follow the same flavour.

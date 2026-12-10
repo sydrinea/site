@@ -17,14 +17,7 @@ const { href, external = false, current = false, block = false } = Astro.props;
 </a>
 
 <style>
-  @property --sweep {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-  }
-
   .button {
-    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -38,26 +31,6 @@ const { href, external = false, current = false, block = false } = Astro.props;
     transition: color 0.2s, background-color 0.2s;
   }
 
-  /* The outline: a lavender ring that the conic gradient reveals clockwise from 12 o'clock. */
-  .button::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    padding: 1px;
-    border-radius: inherit;
-    background: conic-gradient(
-      var(--catppuccin-color-lavender) var(--sweep),
-      transparent var(--sweep)
-    );
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    -webkit-mask-composite: xor;
-    pointer-events: none;
-    transition: --sweep 0.5s ease;
-  }
-
   .button.block {
     display: flex;
     width: 100%;
@@ -66,23 +39,13 @@ const { href, external = false, current = false, block = false } = Astro.props;
 
   .button:hover,
   .button:focus-visible {
+    border-color: var(--catppuccin-color-lavender);
     color: var(--catppuccin-color-text);
     background-color: var(--catppuccin-color-mantle);
-  }
-
-  .button:hover::before,
-  .button:focus-visible::before {
-    --sweep: 360deg;
   }
 
   .button[aria-current] {
     color: var(--catppuccin-color-text);
     background-color: var(--catppuccin-color-surface0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .button::before {
-      transition: none;
-    }
   }
 </style>
