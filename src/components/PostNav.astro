@@ -1,0 +1,60 @@
+---
+import Button from "./Button.astro";
+import type { PostNavProps } from "./props.ts";
+
+type Props = PostNavProps;
+
+const { previous, next } = Astro.props;
+---
+
+{
+  (previous || next) && (
+    <nav aria-label="Post navigation">
+      {previous && (
+        <Button href={`/blog/${previous.slug}`} block>
+          <span class="side">
+            <span class="caption">Previous</span>
+            <span class="title">← {previous.title}</span>
+          </span>
+        </Button>
+      )}
+      {next && (
+        <Button href={`/blog/${next.slug}`} block>
+          <span class="side end">
+            <span class="caption">Next</span>
+            <span class="title">{next.title} →</span>
+          </span>
+        </Button>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.5rem;
+    margin-top: 3rem;
+  }
+
+  .side {
+    display: grid;
+    gap: 0.15rem;
+    width: 100%;
+  }
+
+  .end {
+    text-align: right;
+  }
+
+  .caption {
+    font-size: 0.75rem;
+    color: var(--catppuccin-color-overlay1);
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    color: var(--catppuccin-color-text);
+  }
+</style>

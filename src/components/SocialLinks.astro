@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+import type { SocialLinksProps } from "./props.ts";
+
+type Props = SocialLinksProps;
+
+const { links } = Astro.props;
+---
+
+<nav aria-label="Social">
+  {links.map((link) => <Button href={link.href} external>{link.label}</Button>)}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

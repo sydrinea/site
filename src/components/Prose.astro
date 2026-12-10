@@ -1,0 +1,58 @@
+<div class="prose"><slot /></div>
+
+<style>
+  /* Typography colors follow the Catppuccin flavour, so Latte and Mocha need no `prose-invert`. */
+  .prose {
+    --tw-prose-body: var(--catppuccin-color-text);
+    --tw-prose-headings: var(--catppuccin-color-lavender);
+    --tw-prose-lead: var(--catppuccin-color-subtext1);
+    --tw-prose-links: var(--catppuccin-color-lavender);
+    --tw-prose-bold: var(--catppuccin-color-text);
+    --tw-prose-counters: var(--catppuccin-color-overlay1);
+    --tw-prose-bullets: var(--catppuccin-color-lavender);
+    --tw-prose-hr: var(--catppuccin-color-surface1);
+    --tw-prose-quotes: var(--catppuccin-color-subtext1);
+    --tw-prose-quote-borders: var(--catppuccin-color-lavender);
+    --tw-prose-captions: var(--catppuccin-color-overlay1);
+    --tw-prose-code: var(--catppuccin-color-lavender);
+    --tw-prose-pre-code: var(--catppuccin-color-text);
+    --tw-prose-pre-bg: var(--catppuccin-color-mantle);
+    --tw-prose-th-borders: var(--catppuccin-color-surface1);
+    --tw-prose-td-borders: var(--catppuccin-color-surface0);
+    font-family: var(--font-serif);
+    max-width: none;
+  }
+
+  .prose :global(h1),
+  .prose :global(h2),
+  .prose :global(h3),
+  .prose :global(h4) {
+    font-family: var(--font-serif);
+    scroll-margin-top: 5rem;
+  }
+
+  .prose :global(pre),
+  .prose :global(img) {
+    border: 1px solid var(--catppuccin-color-surface1);
+    border-radius: 0.5rem;
+  }
+
+  .prose :global(pre) {
+    overflow-x: auto;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  /* Shiki emits both flavours as variables; Mocha is used when the page is dark. */
+  @media (prefers-color-scheme: dark) {
+    .prose :global(.astro-code),
+    .prose :global(.astro-code span) {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+    }
+  }
+</style>
