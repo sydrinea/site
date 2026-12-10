@@ -15,10 +15,12 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 - On hover and keyboard focus a `Button` draws a lavender outline clockwise from 12 o'clock. A
   registered `@property` angle drives a conic gradient that is masked to the border; reduced
   motion removes the transition.
+- Text links underline on hover; `Button` and post rows draw their own hover state instead.
 - Catppuccin colors come from `@catppuccin/tailwindcss`: Latte by default, Mocha under the `dark`
   variant. Typography and Shiki code themes follow the same flavour.
 - The home graphic is a set of contour lines. `contourPaths` turns seeded simplex noise into one
-  SVG path per level at build time, so the same seed gives the same picture. The seed and level
+  SVG path per level at build time, so the same seed gives the same picture. The noise grid extends
+  past the drawing area, so the lines run off its edges. The seed and level
   count are in `data/site.json`.
 - A post lists its section headings in `Toc`: a fixed column beside the article from 80rem up, and
   a bottom-left disclosure sheet below that. A script marks the heading in the top quarter of the
@@ -45,7 +47,6 @@ A static site: Markdown posts, a small set of tested components, and pages that 
 ## Limitations
 
 - Fonts include only the Latin subset, so other scripts render in the fallback font.
-- The contour paths are clipped to the drawing area, which leaves a faint line along its edges.
 - The contour parallax follows a mouse or pen; touch input does not move it.
 - The floating contents column is positioned for a 42rem article column.
 - Open Graph images depend on a service outside this repository.

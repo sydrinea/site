@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import { domain } from "../../data/site.json";
-import { built, DIST } from "../support/dist.ts";
+import { built, builtCss, DIST } from "../support/dist.ts";
 
 /** Newest first, as the blog index lists them. */
 const slugs = ["london", "online-gallery", "othello", "new-website", "writing-a-compiler"];
@@ -67,4 +67,13 @@ test.each(["index.html", "blog/othello/index.html"])(
 
 test("fonts are served from the site, not a third party", () => {
   expect(built("index.html")).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+});
+
+test("links are underlined on hover", () => {
+  expect(builtCss()).toMatch(/\ba:hover[^{}]*\{[^}]*text-decoration:\s*underline/);
+});
+
+test("article links are not underlined until hovered", () => {
+  expect(builtCss()).toMatch(/\.prose[^{}]*\sa\{[^}]*text-decoration:\s*none/);
+  expect(builtCss()).toMatch(/\.prose[^{}]*\sa:hover[^{}]*\{[^}]*text-decoration:\s*underline/);
 });

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -9,6 +9,19 @@ export const DIST = join(tmpdir(), "sydneyn-dev-test-dist");
 export function built(path: string): string {
   try {
     return readFileSync(join(DIST, path), "utf8");
+  } catch {
+    return "";
+  }
+}
+
+/** All the stylesheets the build emitted, joined. */
+export function builtCss(): string {
+  const dir = join(DIST, "_astro");
+  try {
+    return readdirSync(dir)
+      .filter((file) => file.endsWith(".css"))
+      .map((file) => readFileSync(join(dir, file), "utf8"))
+      .join("\n");
   } catch {
     return "";
   }

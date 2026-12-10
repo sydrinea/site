@@ -20,3 +20,9 @@
 body {
   @apply bg-ctp-base font-sans text-ctp-text;
 }
+
+/* Links underline on hover. Components that draw their own hover state, like Button, override this. */
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
