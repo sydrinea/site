@@ -7,6 +7,5 @@ export interface Heading {
 
 /** The headings the table of contents lists: depth 3 or less, without the footnote label. */
 export function tocHeadings(headings: readonly Heading[]): Heading[] {
-  void headings;
-  return [];
+  return headings.filter((h) => h.depth <= 3 && h.slug !== "footnote-label");
 }
