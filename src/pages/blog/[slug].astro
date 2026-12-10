@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from "astro:content";
+import { repo } from "../../../data/site.json";
+import Button from "../../components/Button.astro";
+import Pill from "../../components/Pill.astro";
+import PostNav from "../../components/PostNav.astro";
+import Prose from "../../components/Prose.astro";
+import Toc from "../../components/Toc.astro";
+import Base from "../../layouts/Base.astro";
+import { blogPosts } from "../../lib/blog.ts";
+import { formatDate } from "../../lib/format.ts";
+import { adjacentPosts, readingMinutes } from "../../lib/posts.ts";
+
+export async function getStaticPaths() {
+  return (await getCollection("blog")).map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, description, pubDate, tags = [] } = entry.data;
+
+// Oldest first, so "previous" is the earlier post.
+const chronological = (await blogPosts()).reverse();
+const { previous, next } = adjacentPosts(chronological, entry.id);
+---
+
+<Base title={title} description={description} type="article">
+  <Toc headings={headings} variant="floating" />
+  <Toc headings={headings} variant="sheet" />
+  <Button href="/blog">← ~/blog</Button>
+  <h1>{title}</h1>
+  <p class="description">{description}</p>
+  <p class="meta">
+    <Pill>{formatDate(pubDate)}</Pill>
+    <Pill>{readingMinutes(entry.body ?? "")} min read</Pill>
+    {tags.map((tag) => <Pill>{tag}</Pill>)}
+  </p>
+  <Prose><Content /></Prose>
+  <PostNav previous={previous} next={next} />
+  <a class="edit" href={`${repo}/edit/main/src/content/blog/${entry.id}.md`}>✎ Edit on GitHub</a>
+</Base>
+
+<style>
+  h1 {
+    margin: 1.5rem 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--catppuccin-color-text);
+  }
+
+  .description {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    color: var(--catppuccin-color-subtext1);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .edit {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--catppuccin-color-overlay1);
+  }
+</style>

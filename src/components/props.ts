@@ -85,3 +85,11 @@ export interface PostNavProps {
   previous?: PostRef;
   next?: PostRef;
 }
+
+/** The page shell: head metadata, navigation, content slot and footer. */
+export interface BaseProps {
+  title: string;
+  description: string;
+  /** The Open Graph type; defaults to `website`. */
+  type?: "website" | "article";
+}

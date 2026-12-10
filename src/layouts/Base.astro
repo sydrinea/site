@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+import { analytics, baseUrl, domain, fediverse, name, nav, webring } from "../../data/site.json";
+import Footer from "../components/Footer.astro";
+import NavBar from "../components/NavBar.astro";
+import type { BaseProps } from "../components/props.ts";
+import { ogImageUrl } from "../lib/og.ts";
+
+type Props = BaseProps;
+
+const { title, description, type = "website" } = Astro.props;
+const pageTitle = title === name ? title : `${title} • ${name}`;
+const url = new URL(Astro.url.pathname, baseUrl).href;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#7287fd" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={name} href="/rss.xml" />
+    <link rel="me" href={fediverse.url} />
+    <meta name="fediverse:creator" content={fediverse.handle} />
+    <meta property="og:site_name" content={domain} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImageUrl(domain, title, description)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id={analytics.websiteId}></script>
+  </head>
+  <body>
+    <NavBar items={nav} path={Astro.url.pathname} />
+    <main>
+      <slot />
+    </main>
+    <Footer {name} {webring} />
+  </body>
+</html>
+
+<style>
+  main {
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2rem;
+  }
+</style>

@@ -41,5 +41,11 @@
       "href": "https://gallery.sydneyn.dev",
       "external": true
     }
-  ]
+  ],
+  "repo": "https://github.com/sydrinea/site",
+  "fediverse": {
+    "handle": "@sydrinea@mstdn.social",
+    "url": "https://mstdn.social/@sydrinea"
+  },
+  "description": "My personal corner of the internet, where I write about my projects and experiences in tech and elsewhere."
 }

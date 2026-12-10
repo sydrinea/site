@@ -1,0 +1,2 @@
+/node/:slug /blog/:slug 301
+/in/blog /blog 301

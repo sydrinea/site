@@ -1,0 +1,23 @@
+---
+import Button from "../components/Button.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="There is nothing at this address.">
+  <h1>Page not found</h1>
+  <p>There is nothing at this address.</p>
+  <Button href="/">← ~/</Button>
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    color: var(--catppuccin-color-subtext0);
+  }
+</style>
