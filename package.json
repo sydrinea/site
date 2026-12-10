@@ -3,8 +3,14 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@types/d3-contour": "^3.0.6",
     "@types/node": "^24.0.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "alea": "^1.0.1",
+    "d3-contour": "^4.0.3",
+    "simplex-noise": "^4.0.3"
   }
 }
