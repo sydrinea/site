@@ -1,0 +1,64 @@
+---
+import { contourPaths } from "../lib/contours.ts";
+import type { ContoursProps } from "./props.ts";
+
+type Props = ContoursProps;
+
+const { seed, levels, width, height } = Astro.props;
+const paths = contourPaths(seed, { width, height }, levels);
+---
+
+<svg
+  data-contours
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  {
+    paths.map((d, i) => (
+      <path d={d} style={`--t: ${i / Math.max(levels - 1, 1)}`} />
+    ))
+  }
+</svg>
+
+<script>
+  // Moves each level a little with the pointer; higher levels move further.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  window.addEventListener("pointermove", (event) => {
+    if (reduced.matches) return;
+    const x = (event.clientX / window.innerWidth - 0.5) * 2;
+    const y = (event.clientY / window.innerHeight - 0.5) * 2;
+    for (const svg of document.querySelectorAll<SVGElement>("[data-contours]")) {
+      svg.style.setProperty("--px", x.toFixed(3));
+      svg.style.setProperty("--py", y.toFixed(3));
+    }
+  });
+</script>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  path {
+    fill: none;
+    stroke: color-mix(
+      in srgb,
+      var(--catppuccin-color-surface1),
+      var(--catppuccin-color-lavender) calc(var(--t) * 100%)
+    );
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    translate: calc(var(--px, 0) * var(--t) * 8px) calc(var(--py, 0) * var(--t) * 8px);
+    transition: translate 0.4s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    path {
+      transition: none;
+    }
+  }
+</style>

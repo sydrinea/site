@@ -18,7 +18,7 @@ const AMPLITUDE = 1.5;
 const SPREAD = 0.8;
 
 const point = ([x, y]: number[]) =>
-  `${((x ?? 0) * CELL).toFixed(1)},${((y ?? 0) * CELL).toFixed(1)}`;
+  `${((x ?? 0) * CELL).toFixed(0)},${((y ?? 0) * CELL).toFixed(0)}`;
 
 /** SVG path data, one string per contour level from lowest to highest; the same arguments always give the same paths. */
 export function contourPaths(seed: string, size: Size, levels: number): string[] {
